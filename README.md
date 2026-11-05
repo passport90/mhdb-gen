@@ -24,6 +24,14 @@ mhdb-gen sync                  # reconcile output tree to DB state
 
 Progress lines (`[i/n] …`) and errors are written to stderr; the process exit code reports success or failure.
 
+## Illustration release cutoff
+
+[OpenAI announced GPT Image 2.6 Sunburst and Flare on November 4, 2026](https://developers.openai.com/api/docs/changelog).
+For illustrations you know were regenerated around the release, use an event's
+UTC `rendered_at` after November 4 as a rough cutoff for the likely newer batch.
+`rendered_at` records the last HTML rebuild. A later sync can render an older
+PNG, and the Codex tool output does not identify the serving model.
+
 ## Development
 
 Requires Node 24+ and pnpm.
