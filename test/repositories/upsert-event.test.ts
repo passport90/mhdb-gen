@@ -70,6 +70,7 @@ describe('upsertEvent', () => {
     tmpDirPath = mkdtempSync(join(tmpdir(), 'mhdb-test-'))
     dbPath = join(tmpDirPath, 'test.sqlite')
     process.env.MHDB_DB_PATH = dbPath
+    process.env.MHDB_GENERATION_MODEL = 'gpt-6.2-sol-medium'
     applyMigrations(dbPath)
     db = new DatabaseSync(dbPath)
   })
@@ -77,6 +78,7 @@ describe('upsertEvent', () => {
   afterEach(() => {
     db.close()
     delete process.env.MHDB_DB_PATH
+    delete process.env.MHDB_GENERATION_MODEL
     rmSync(tmpDirPath, { recursive: true, force: true })
   })
 
@@ -89,7 +91,7 @@ describe('upsertEvent', () => {
     assert.ok(row !== null)
     assert.strictEqual(row.title, 'Hello World')
     assert.strictEqual(row.description, '\nbody\n')
-    assert.strictEqual(row.generated_by, 'gpt-6.1-sol-medium')
+    assert.strictEqual(row.generated_by, 'gpt-6.2-sol-medium')
     assert.strictEqual(row.illustration_hash, '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
     assert.strictEqual(row.start_date, '2026-04-15')
     assert.strictEqual(row.end_date, '2026-04-22')
@@ -112,7 +114,7 @@ describe('upsertEvent', () => {
       assert.strictEqual(row.id, idBeforeUpdate)
       assert.strictEqual(row.title, 'Hello World')
       assert.strictEqual(row.description, '\nbody\n')
-      assert.strictEqual(row.generated_by, 'gpt-6.1-sol-medium')
+      assert.strictEqual(row.generated_by, 'gpt-6.2-sol-medium')
       assert.strictEqual(row.illustration_hash, '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
       assert.strictEqual(row.start_date, '2026-04-15')
       assert.strictEqual(row.end_date, '2026-04-22')

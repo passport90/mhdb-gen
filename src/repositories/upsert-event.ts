@@ -1,5 +1,4 @@
 import type { DatabaseSync } from 'node:sqlite'
-import GENERATION_MODEL from '../constants/generation-model.js'
 import type ParsedEvent from '../types/parsed-event.js'
 
 /**
@@ -33,7 +32,7 @@ const upsertEvent = (
   `).run(
     event.title,
     event.description,
-    GENERATION_MODEL,
+    process.env.MHDB_GENERATION_MODEL as string,
     illustrationHash,
     event.startDate,
     event.endDate,

@@ -9,9 +9,10 @@ Single binary, two subcommands:
 
 ## Configuration
 
-All three environment variables are required:
+All four environment variables are required:
 
 - `MHDB_DB_PATH` — path to the SQLite database file.
+- `MHDB_GENERATION_MODEL` — model name stamped into `generated_by` on upsert.
 - `MHDB_OUTPUT_DIR_PATH` — directory where the generated site is written.
 - `MHDB_ASSETS_DIR_PATH` — directory mirrored into the output root after each `sync`.
 
